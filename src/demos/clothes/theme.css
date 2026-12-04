@@ -1,0 +1,3 @@
+/* ألوان لوحة التحكم وصفحة الطيار لمحل الملابس */
+:root:not([data-theme="dark"]){--main:#6b2432;--main-dark:#4a1520;--main-soft:#f3e6e8;--accent:#3e5a52;--accent-soft:#e2ebe8;--bg:#eef0ee}
+[data-theme="dark"]{--main:#c77b8a;--main-dark:#e0a3ae;--main-soft:#33191f}

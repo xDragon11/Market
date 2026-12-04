@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Cairo:wght@400;600;700&display=swap");
+/* ===== جريل هاوس — أطباق على السفرة ===== */
+:root{--green:#1d4438;--green-d:#143329;--brass:#e3bd78;--cream:#faf8f1;--ink:#1c2723;
+  --k-bg:#faf9f4;--k-card:#ecefe9;--k-text:var(--ink);--k-muted:#5b6963;--k-line:#cfd6d0;--k-main:var(--green);--k-on-main:#fff;--k-font:"Cairo",sans-serif;--k-radius:18px;--k-shadow:0 24px 60px rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--k-font);color:var(--cream);background:#5f3c27 url(img/wood.jpg) 50% 0/900px 720px;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.k-main{box-shadow:none}
+h2,.sign b,.card b,.foot b{font-family:"El Messiri",var(--k-font);font-weight:700}
+
+/* الحيطة واللمبتين والكنبة */
+.room{position:relative;height:300px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.16) 118px 120px),radial-gradient(60% 90% at 50% 40%,#28604e,transparent),var(--green-d);border-bottom:10px solid #3a2115;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.room .row{position:relative;z-index:3;padding-top:14px}
+.head-actions{display:flex;gap:7px;justify-content:flex-end}
+.icon,.ui-tools button{width:36px;height:36px;border-radius:50%;background:rgba(8,24,19,.75);color:#f3efe4;display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.icon:hover,.ui-tools button:hover{background:#071712}
+.icon svg,.arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-tools{display:flex}#uiTheme{display:none}
+.sign{position:absolute;z-index:2;inset-inline:0;top:74px;text-align:center}
+.sign b{display:block;font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.35;color:var(--brass);text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.sign small{font-size:1rem;color:#e5ece7}
+.lamp{position:absolute;top:0;width:2px;height:112px;background:#b98b45}
+.l1{left:19%}.l2{right:19%}
+.lamp::before{content:"";position:absolute;top:110px;left:-36px;width:74px;height:32px;background:linear-gradient(90deg,#0e2a21,#3b7a66 40%,#14382d);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+.lamp::after{content:"";position:absolute;top:141px;left:-130px;width:262px;height:170px;background:radial-gradient(60% 100% at 50% 0,rgba(255,231,180,.42),transparent 75%);clip-path:polygon(37% 0,63% 0,100% 100%,0 100%)}
+.sofa{position:absolute;z-index:1;inset-inline:0;bottom:0;height:72px;background:linear-gradient(90deg,#173e32,#347561 45%,#173e32) 50% 0/36px 100%;
+  -webkit-mask:radial-gradient(18px 18px at 50% 100%,#000 97%,#0000) 50% 0/36px 18px repeat-x,linear-gradient(#000 0 0) 0 17px/100% 100% no-repeat;mask:radial-gradient(18px 18px at 50% 100%,#000 97%,#0000) 50% 0/36px 18px repeat-x,linear-gradient(#000 0 0) 0 17px/100% 100% no-repeat}
+.closed{margin:14px auto 0;max-width:min(560px,calc(100% - 28px));background:#a8432f;color:#fff;border-radius:10px;padding:8px 14px;text-align:center;font-weight:600;font-size:.9rem}
+
+/* الطبق */
+.plate{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f1efe9 0 56%,#fff 58%,#e9e6de 61%,#f7f5f0 67%,#fff 90%,#dcd8ce 98%,#cfcabf);box-shadow:0 2px 3px rgba(0,0,0,.35),0 14px 22px rgba(20,8,2,.5)}
+.plate.dark{background:radial-gradient(circle,#0c0c0d 0 58%,#2b2b2d 61%,#161617 66%,#1f1f21 90%,#3a3a3d 98%,#111)}
+.plate.board{background:radial-gradient(circle,#a06b42 0 90%,#c39063 95%,#6d452a 100%)}
+.plate img{position:absolute;inset:11%;width:78%;height:78%;object-fit:cover;border-radius:50%;display:block}
+.plate.board img{inset:3%;width:94%;height:94%}
+.plate img.solo{object-fit:contain;border-radius:0}
+
+/* كارت الاسم */
+.card{position:relative;display:block;background:var(--cream);color:var(--green);text-align:center;padding:10px 12px 8px;box-shadow:0 5px 10px rgba(20,8,2,.42);outline:1px solid #c79f5c;outline-offset:-5px}
+.card b{display:block;font-size:1.08rem;line-height:1.45}
+.card span{font-weight:700;color:#7d531a;font-size:.96rem}
+.card small{font-weight:400;font-size:.76rem;color:#5b6963}
+.card s{font-weight:400;font-size:.8rem;color:#6d7772;margin-inline-end:5px}
+.card em{display:block;font-style:normal;font-size:.76rem;font-weight:600;color:#a8432f}
+
+/* غطا الأكل */
+.serve{position:relative;display:block;perspective:800px}
+.tilt{display:block;transition:transform .75s cubic-bezier(.3,1.1,.4,1)}
+.covered .tilt{transform:rotateX(56deg)}
+.dome{position:absolute;left:8%;top:-8%;width:84%;transform:translateY(-58%) rotate(-9deg);opacity:0;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .4s .18s;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.covered .dome{transform:none;opacity:1;transition:transform .42s cubic-bezier(.4,0,.6,1),opacity .12s}
+.st{position:absolute;left:38%;top:-2%;width:17px;height:88px;border-radius:50%;background:linear-gradient(transparent,rgba(255,255,255,.62),transparent);filter:blur(8px);opacity:0;pointer-events:none}
+.st:nth-of-type(2){left:50%;animation-delay:.5s!important}.st:nth-of-type(3){left:60%;animation-delay:1s!important}
+.hot:not(.covered) .st{animation:steam 2.4s .2s ease-out 2}
+@keyframes steam{0%{transform:translateY(70px) scaleX(.7);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px) scaleX(1.8);opacity:0}}
+
+/* طبق النهاردة */
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,64px);padding-top:64px;padding-bottom:34px}
+.hero-mid{width:min(290px,60vw)}
+.hero-serve{display:block;width:100%}
+.hero .card{width:88%;margin:22px auto 0}
+.hero .card b{font-size:1.25rem}
+.arr{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--cream);color:var(--green);display:grid;place-items:center;box-shadow:0 4px 10px rgba(20,8,2,.4)}
+.arr:hover{background:#fff}
+[dir="ltr"] .arr svg{transform:scaleX(-1)}
+
+/* الأقسام */
+.tabs{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(18px,calc(50vw - 542px));background:var(--green-d);box-shadow:0 5px 14px rgba(0,0,0,.35)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex-shrink:0;padding:6px 15px;border-radius:9px;font-size:.92rem;font-weight:600;color:#e5ece7;white-space:nowrap}
+.tabs .on{background:var(--brass);color:#17271f}
+main h2{display:flex;align-items:center;gap:16px;margin:36px 0 22px;font-size:1.7rem;line-height:1.5;color:#fff3da;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+main h2::after{content:"";flex:1;height:2px;background:#d0a45f}
+.table{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 26px}
+.dish{display:block;min-width:0;align-self:start}
+.set{display:grid;grid-template-columns:11px 1fr 11px;align-items:center;gap:7px}
+.set .plate{transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.dish:hover .plate{transform:translateY(-5px)}
+.fork,.knife{display:block;height:62%;min-height:78px;background:linear-gradient(90deg,#aeb5b9,#f5f7f8 50%,#9aa2a6);filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.fork{clip-path:polygon(0 0,14% 0,14% 22%,36% 22%,36% 0,64% 0,64% 22%,86% 22%,86% 0,100% 0,100% 28%,70% 40%,66% 52%,78% 100%,22% 100%,34% 52%,30% 40%,0 28%)}
+.knife{clip-path:polygon(30% 4%,62% 0,90% 16%,94% 50%,70% 54%,78% 100%,24% 100%,32% 54%,30% 50%)}
+.dish .card{margin:14px 5% 0}
+.dish.off{opacity:.55}
+
+.foot{margin-top:54px;background:var(--green-d);border-top:10px solid #3a2115;padding:26px 0 110px;font-size:.9rem;color:#e5ece7}
+.foot .wrap{display:flex;justify-content:space-between;gap:18px 40px;flex-wrap:wrap}
+.foot b{display:block;font-size:1.4rem;color:var(--brass)}
+.foot ul{list-style:none}.foot a{color:inherit}
+
+/* علبة التيك أواي */
+.box{position:fixed;z-index:40;bottom:34px;inset-inline-start:16px;width:84px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45));color:#fff}
+.box svg{display:block;width:100%}
+.wire{fill:none;stroke:#c9ced0;stroke-width:2.4}.lid{fill:#d8d4c8}.bd{fill:#fbfaf5}.fl{fill:#e8e4d9}
+.box b{position:absolute;inset-inline:0;top:52%;font-size:1.3rem;line-height:1;color:var(--green)}
+.box b.k-zero{opacity:1;transform:none}
+.box small{position:absolute;inset-inline:0;top:77%;font-size:.68rem;font-weight:700;line-height:1;color:var(--green)}
+
+/* شاشة الطلب */
+.o-stage{display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 45%,rgba(255,226,170,.28),rgba(0,0,0,.3)),url(img/wood.jpg) 50%/700px}
+.o-stage .serve{width:min(300px,68%);margin-top:24px}
+.k-thumb,.k-fly{overflow:visible;background:none;box-shadow:none}
+.k-thumb .plate{box-shadow:0 2px 5px rgba(0,0,0,.3)}
+
+@media(max-width:900px){.table{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){
+  .wrap{padding:0 12px}
+  body{background-size:640px 512px}
+  .room{height:226px;border-bottom-width:7px}
+  .room .row{padding-top:10px}
+  .icon,.ui-tools button{width:34px;height:34px}
+  .sign{top:60px}.sign b{font-size:2.15rem}.sign small{font-size:.86rem}
+  .lamp{height:76px}.l1{left:12%}.l2{right:12%}
+  .lamp::before{top:74px;left:-25px;width:52px;height:23px}.lamp::after{top:96px;left:-85px;width:172px;height:130px}
+  .sofa{height:46px;background-size:26px 100%;-webkit-mask:radial-gradient(13px 13px at 50% 100%,#000 97%,#0000) 50% 0/26px 13px repeat-x,linear-gradient(#000 0 0) 0 12px/100% 100% no-repeat;mask:radial-gradient(13px 13px at 50% 100%,#000 97%,#0000) 50% 0/26px 13px repeat-x,linear-gradient(#000 0 0) 0 12px/100% 100% no-repeat}
+  .hero{justify-content:space-between;padding-top:42px;padding-bottom:26px}
+  .hero-mid{width:min(230px,60vw)}.hero .card{margin-top:16px}.hero .card b{font-size:1.08rem}
+  .arr{width:36px;height:36px}
+  .tabs{padding:8px 12px}.tabs button{padding:5px 12px;font-size:.84rem}
+  main h2{font-size:1.35rem;margin:26px 0 16px}
+  .table{grid-template-columns:1fr 1fr;gap:26px 10px}
+  .dish:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}
+  .set{grid-template-columns:8px 1fr 8px;gap:4px}.fork,.knife{min-height:58px}
+  .dish .card{margin:10px 2% 0;padding:8px 8px 6px;outline-offset:-4px}
+  .card b{font-size:.9rem}.card span{font-size:.86rem}.card small{font-size:.68rem}.card em{font-size:.7rem}
+  .box{width:62px;bottom:28px;inset-inline-start:10px}.box b{font-size:1.02rem}.box small{font-size:.54rem}
+  .o-stage .serve{width:auto;height:84%;aspect-ratio:1;margin-top:10px}
+}

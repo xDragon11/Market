@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المتجر</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script src="ui.js"></script>
+</head>
+<body class="has-nav">
+
+<header class="topbar store-header">
+  <div class="container">
+    <div class="row">
+      <div class="brand">
+        <div class="logo" id="shopLogo"></div>
+        <div><h1 id="shopName">المتجر</h1><small id="shopSlogan"></small></div>
+      </div>
+      <div class="head-actions">
+        <button class="icon-btn only-orders" id="myOrdersBtn" title="طلباتي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></button>
+        <a class="icon-btn" id="callBtn" target="_blank" title="كلّمنا"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+        <button class="icon-btn" id="helpBtn" title="طريقة الاستخدام"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg></button>
+      </div>
+    </div>
+    <div class="search"><span class="s-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="search" type="search" placeholder="دوّر على منتج... (مثلاً: لبن)"></div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="closed-banner hidden" id="closedBanner"></div>
+  <section class="hero" id="offerBanner">
+    <div class="hero-txt"><small>عرض خاص</small><h2 id="offerText"></h2><a href="#allProducts" class="hero-btn">اطلب دلوقتي</a></div>
+    <div class="hero-art"><img src="img/hero.jpg" alt=""></div>
+  </section>
+  <div class="info-strip" id="infoStrip"></div>
+
+  <div class="sec-title" id="catsTitle"><h2>الأقسام</h2></div>
+  <nav class="cats" id="cats"></nav>
+
+  <section id="offersWrap" class="hidden">
+    <div class="sec-title"><h2>عروض النهاردة</h2><button class="note" data-cat="offers" style="font-weight:700;color:var(--main)">شوف الكل</button></div>
+    <div class="offers-row" id="offersRow"></div>
+  </section>
+
+  <div class="sec-title" id="allProducts">
+    <h2 id="gridTitle">كل المنتجات</h2>
+    <div style="display:flex;gap:8px;align-items:center"><span class="note" id="resultCount"></span>
+      <select id="sort" class="sort-select">
+        <option value="">ترتيب: المميز الأول</option>
+        <option value="low">السعر: من الأقل</option>
+        <option value="high">السعر: من الأعلى</option>
+        <option value="disc">أكبر خصم</option>
+      </select></div>
+  </div>
+  <section class="grid" id="grid"></section>
+</main>
+
+<button class="cart-fab hidden" id="cartFab">
+  <span><span class="count" id="cartCount">0</span>عرض السلة</span>
+  <span id="cartFabTotal">0 ج</span>
+</button>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+  <button class="nav-item" data-nav="cats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>الأقسام</button>
+  <button class="nav-item" data-nav="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/></svg>السلة<span class="nav-badge hidden" id="navCartCount">0</span></button>
+  <button class="nav-item only-orders" data-nav="orders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>طلباتي</button>
+  <button class="nav-item" data-nav="help"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg>مساعدة</button>
+</nav>
+
+<!-- تفاصيل المنتج -->
+<div class="overlay center hidden" id="prodModal"><div class="sheet" id="prodBody"></div></div>
+
+<!-- السلة -->
+<div class="overlay hidden" id="cartModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>🛒 سلة المشتريات</h2><button class="close" data-close>✕</button></div>
+    <div id="cartList"></div>
+    <div class="totals" id="cartTotals"></div>
+    <div id="minWarn"></div>
+    <button class="btn btn-main btn-block" id="toCheckout">كمّل الطلب ←</button>
+    <button class="btn btn-block" style="margin-top:8px" id="clearCart">🗑️ فضّي السلة</button>
+  </div>
+</div>
+
+<!-- بيانات الطلب -->
+<div class="overlay hidden" id="checkoutModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>📝 بيانات التوصيل</h2><button class="close" data-close>✕</button></div>
+    <form id="checkoutForm">
+      <div class="field"><label>الاسم *</label><input name="name" required placeholder="اسمك"></div>
+      <div class="field"><label>رقم الموبايل *</label><input name="phone" required type="tel" inputmode="numeric" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>طريقة الاستلام</label><div id="otBox"></div></div>
+      <div class="field" id="zoneField"><label>المنطقة *</label><select name="zone" id="zoneSelect"></select></div>
+      <div class="field" id="addrField"><label>العنوان بالتفصيل *</label><textarea name="address" placeholder="الشارع - رقم العمارة - الدور - الشقة - علامة مميزة"></textarea></div>
+      <div class="field" id="whenField"><label>وقت التوصيل</label>
+        <div class="pay-opts">
+          <label><input type="radio" name="whenType" value="now" checked>⚡ في أسرع وقت</label>
+          <label><input type="radio" name="whenType" value="later">🕐 أحدد معاد</label>
+        </div>
+        <input type="time" name="whenTime" id="whenTime" class="hidden" style="margin-top:8px">
+      </div>
+      <div class="field"><label>طريقة الدفع</label>
+        <div class="pay-opts">
+          <label><input type="radio" name="pay" value="cash" checked>💵 كاش عند الاستلام</label>
+          <label><input type="radio" name="pay" value="transfer">📱 إنستاباي / فودافون كاش</label>
+        </div>
+        <div class="warn-box hidden" id="instaBox"></div>
+      </div>
+      <div class="field"><label>كود خصم (لو معاك)</label>
+        <div style="display:flex;gap:8px"><input name="coupon" id="couponInput" placeholder="مثلاً: WELCOME10" style="text-transform:uppercase"><button type="button" class="btn btn-ghost" id="applyCoupon">تطبيق</button></div>
+        <small class="note" id="couponMsg"></small>
+      </div>
+      <div class="field"><label>ملاحظات (اختياري)</label><input name="notes" placeholder="مثلاً: الطماطم تكون مستوية"></div>
+      <div class="totals" id="checkoutTotals"></div>
+      <button class="btn btn-main btn-block" type="submit" id="submitBtn">✅ أكّد الطلب</button>
+      <p class="note only-basic" style="text-align:center;margin-top:8px">هيفتحلك واتساب والطلب مكتوب جاهز.. دوس "إرسال" بس</p>
+    </form>
+  </div>
+</div>
+
+<!-- تم (الأساسية) -->
+<div class="overlay center hidden" id="doneModal">
+  <div class="sheet" style="text-align:center">
+    <div class="done-check">✓</div>
+    <h2>تمام! الطلب اتجهز</h2>
+    <p class="note" style="margin:8px 0 16px">لو واتساب ما فتحش، دوس على الزرار تاني.</p>
+    <a class="btn btn-wa btn-block" id="waAgain" target="_blank">💬 افتح واتساب تاني</a>
+    <button class="btn btn-block" style="margin-top:8px" data-close>🛒 طلب جديد</button>
+  </div>
+</div>
+
+<!-- تتبع الطلب -->
+<div class="overlay center hidden" id="trackModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>📦 طلباتي</h2><button class="close" data-close>✕</button></div>
+    <div id="trackBody"></div>
+  </div>
+</div>
+
+<!-- الشرح -->
+<div class="overlay center hidden" id="helpModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>❓ إزاي تطلب؟</h2><button class="close" data-close>✕</button></div>
+    <ol class="help-steps">
+      <li>اختار القسم من فوق، أو اكتب اسم المنتج في خانة البحث</li>
+      <li>دوس على صورة أي منتج عشان تشوف تفاصيله</li>
+      <li>دوس <b>"أضف للسلة"</b>، واستخدم <b>+</b> و <b>−</b> عشان تغيّر الكمية</li>
+      <li>دوس على زرار <b>السلة</b> اللي تحت وراجع طلبك</li>
+      <li>دوس <b>"كمّل الطلب"</b> واكتب اسمك ورقمك ومنطقتك وعنوانك</li>
+      <li class="only-basic">دوس <b>"أكّد الطلب"</b>.. هيفتح واتساب والطلب مكتوب، دوس <b>إرسال</b> وخلاص</li>
+      <li class="only-orders">دوس <b>"أكّد الطلب"</b>.. الطلب بيوصل للمحل على طول</li>
+      <li class="only-orders">تابع طلبك من زرار <b>"طلباتي"</b> اللي فوق.. وبعد ما يوصلك قيّم الطلب</li>
+    </ol>
+    <p class="help-sec">💡 معلومات مهمة</p>
+    <p class="note">• المنتجات اللي عليها <b>نسبة خصم</b> سعرها مخفّض، والسعر القديم متشطب عليه.<br>
+      • لو معاك <b>كود خصم</b> اكتبه في صفحة بيانات التوصيل ودوس "تطبيق".<br>
+      • مصاريف التوصيل بتختلف حسب <b>المنطقة</b>.<br>
+      • الخضار والفاكهة تقدر تطلب منها <b>نص كيلو</b>.<br>
+      • بياناتك بتتحفظ على موبايلك عشان المرة الجاية ما تكتبهاش تاني.</p>
+    <button class="btn btn-main btn-block" style="margin-top:14px" data-close>فهمت 👍</button>
+  </div>
+</div>
+
+<div class="credit">Made by <a href="tel:01019127436">Hisham Ashraf · 01019127436</a></div>
+
+<script src="edition.js"></script>
+<script src="seed.js"></script>
+<script src="common.js"></script>
+<script src="store.js"></script>
+</body>
+</html>

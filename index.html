@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواقع وأنظمة طلبات للمحلات</title>
+<script src="1-basic/ui.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Alexandria',sans-serif;background:#f1f3f2;color:#1d2422;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;height:68px;font-weight:600}
+.ui-tools #uiTheme{display:none}
+.ui-tools button{width:36px;height:36px;border-radius:50%;border:0;background:#e0e5e2;font:600 .75rem Alexandria,sans-serif;cursor:pointer}
+.hero{padding:34px 0 40px;max-width:800px}
+.hero h1{font-size:clamp(1.95rem,4.8vw,3.5rem);font-weight:700;line-height:1.35;text-wrap:balance}
+.hero p{color:#4f5b57;font-size:1.05rem;margin-top:12px;max-width:600px}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:44px 26px;padding-bottom:60px}
+.pic{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pic:hover img{transform:scale(1.03)}
+.demo h2{font-size:1.4rem;font-weight:600;margin-top:13px}
+.demo h2 span{font-size:.9rem;font-weight:400;color:#5d6965;margin-inline-start:8px}
+.demo p{color:#4f5b57;font-size:.95rem;max-width:56ch}
+.links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:.88rem;font-weight:500}
+.links a{text-decoration:underline;text-underline-offset:5px}
+.links a:first-child{text-decoration:none;background:#1d2422;color:#fff;padding:8px 18px;border-radius:9px;font-weight:600}
+.links a:first-child:hover{background:#35413d}
+a:focus-visible,button:focus-visible{outline:2.5px solid #1d5a48;outline-offset:3px}
+.basic{border-top:1px solid #cfd6d2;padding:22px 0;color:#4f5b57;font-size:.9rem}
+.basic a{font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-inline-start:12px}
+.credit{text-align:right;padding:10px 20px 16px;color:#5d6965;font-size:12px;direction:ltr;font-family:system-ui,Arial}
+.credit a{color:#1d2422;font-weight:600}
+@media(max-width:760px){.top{height:58px}.hero{padding:16px 0 26px}.hero p{font-size:.95rem}.demos{grid-template-columns:1fr;gap:34px}.demo h2{font-size:1.2rem}.demo p{font-size:.88rem}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="row top wrap"><span>مواقع المحلات</span></div></header>
+<main class="wrap">
+<section class="hero">
+  <h1>الزبون يطلب من محلك بضغطة</h1>
+  <p>4 مواقع شغالة وجاهزة للتجربة. الزبون بيختار ويطلب من موبايله، وإنت بتتابع طلباتك وطيارينك وحساباتك من لوحة تحكم واحدة.</p>
+</section>
+
+<section class="demos">
+  <article class="demo">
+    <a class="pic" href="demos/clothes/"><img src="shots/clothes.jpg" alt="موقع محل الهدوم"></a>
+    <h2>خيط<span>محل هدوم</span></h2>
+    <p>هدوم متعلقة بتيكت السعر، والمقاس بتختاره من المازورة. وفيه طقم جاهز على المراية تاخده كله مرة واحدة.</p>
+    <div class="links"><a href="demos/clothes/">افتح الموقع</a><a href="demos/clothes/admin.html">لوحة التحكم</a><a href="demos/clothes/driver.html">الطيار</a></div>
+  </article>
+  <article class="demo">
+    <a class="pic" href="demos/restaurant/"><img src="shots/restaurant.jpg" alt="موقع المطعم"></a>
+    <h2>جريل هاوس<span>مطعم</span></h2>
+    <p>أطباق مرصوصة على السفرة واسم كل طبق تحته. دوس على الطبق، الغطا يترفع والبخار يطلع.</p>
+    <div class="links"><a href="demos/restaurant/">افتح الموقع</a><a href="demos/restaurant/admin.html">لوحة التحكم</a><a href="demos/restaurant/driver.html">الطيار</a></div>
+  </article>
+  <article class="demo">
+    <a class="pic" href="demos/veg/"><img src="shots/veg.jpg" alt="موقع الخضار"></a>
+    <h2>فكهاني الخير<span>خضار وفاكهة</span></h2>
+    <p>أسعار النهاردة على السبورة، والخضار في الصناديق. حط اللي يعجبك على الميزان بالكيلو أو بالجرام.</p>
+    <div class="links"><a href="demos/veg/">افتح الموقع</a><a href="demos/veg/admin.html">لوحة التحكم</a><a href="demos/veg/driver.html">الطيار</a></div>
+  </article>
+  <article class="demo">
+    <a class="pic" href="demos/juice/"><img src="shots/juice.jpg" alt="موقع العصير"></a>
+    <h2>فريش بار<span>عصاير</span></h2>
+    <p>برطمانات عصير على الرف. اختار واحد، والكوباية تتملى من الحنفية بالحجم والسكر اللي تحبهم.</p>
+    <div class="links"><a href="demos/juice/">افتح الموقع</a><a href="demos/juice/admin.html">لوحة التحكم</a><a href="demos/juice/driver.html">الطيار</a></div>
+  </article>
+</section>
+
+<div class="basic">النسخ الأساسية (سوبر ماركت):<a href="1-basic/">بسيطة</a><a href="2-medium/">متوسطة</a><a href="3-full/">كاملة</a></div>
+</main>
+<div class="credit">Made by <a href="tel:01019127436">Hisham Ashraf · 01019127436</a></div>
+</body>
+</html>

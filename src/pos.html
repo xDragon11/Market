@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكاشير</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script src="ui.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container row">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div><div><h1>الكاشير</h1><small id="shopName"></small></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <span class="sound-btn" id="todaySum">النهاردة: 0 ج</span>
+      <a class="sound-btn" href="admin.html" style="text-decoration:none">🏪 لوحة التحكم</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="pos">
+    <div>
+      <div class="search" style="margin:12px 0 0"><span>🔍</span><input id="search" type="search" placeholder="اكتب اسم المنتج أو امسح الباركود..." autofocus></div>
+      <nav class="cats" id="cats"></nav>
+      <div class="pos-grid" id="grid"></div>
+    </div>
+    <aside class="pos-cart">
+      <div class="row-between"><h2 style="font-size:1.05rem">الفاتورة</h2><button class="btn btn-sm btn-ghost" id="clearBtn">🗑️ مسح</button></div>
+      <div id="cartList"></div>
+      <div class="totals" id="totals"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="field"><label>خصم (جنيه)</label><input id="discount" type="number" min="0" value="0"></div>
+        <div class="field"><label>الزبون دفع</label><input id="paid" type="number" min="0" placeholder="المبلغ"></div>
+      </div>
+      <div id="change" class="note" style="margin-bottom:8px"></div>
+      <div class="pay-opts" style="margin-bottom:10px">
+        <label><input type="radio" name="pay" value="cash" checked>💵 كاش</label>
+        <label><input type="radio" name="pay" value="transfer">📱 تحويل</label>
+      </div>
+      <button class="btn btn-main btn-block" id="sellBtn">✅ إتمام البيع</button>
+      <p class="help-sec">آخر الفواتير</p>
+      <div id="recent" class="note"></div>
+    </aside>
+  </div>
+</main>
+
+<button class="help-fab" id="helpBtn" style="bottom:20px">طريقة الاستخدام</button>
+
+<div class="overlay center hidden" id="doneModal">
+  <div class="sheet" style="text-align:center">
+    <div class="done-check">✓</div><h2 id="doneTitle"></h2><p id="doneChange" style="font-size:1.2rem;margin:8px 0 14px"></p>
+    <button class="btn btn-blue btn-block" id="printBtn">🖨️ اطبع الفاتورة</button>
+    <button class="btn btn-main btn-block" style="margin-top:8px" data-close>فاتورة جديدة</button>
+  </div>
+</div>
+
+<div class="overlay center hidden" id="helpModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>❓ إزاي تستخدم الكاشير؟</h2><button class="close" data-close>✕</button></div>
+    <ol class="help-steps">
+      <li>دوس على المنتج اللي الزبون عاوزه.. كل دوسة بتزوّد واحد</li>
+      <li>لو عندك <b>جهاز باركود</b> امسح المنتج والمنتج هيتضاف لوحده</li>
+      <li>تقدر تدوّر بالاسم من خانة البحث، أو تختار القسم</li>
+      <li>في الفاتورة على الجنب استخدم <b>+</b> و <b>−</b> لتعديل الكمية</li>
+      <li>لو فيه خصم اكتبه في خانة <b>"خصم"</b>، واكتب المبلغ اللي الزبون دفعه وهيحسبلك <b>الباقي</b></li>
+      <li>دوس <b>"إتمام البيع"</b>.. وتقدر تطبع الفاتورة</li>
+    </ol>
+    <p class="help-sec">💡 مهم</p>
+    <p class="note">• كل بيعة بتتخصم من <b>المخزن</b> لوحدها، وبتتحسب في <b>"مبيعات المحل"</b> في الحسابات.<br>
+      • لو زبون رجّع حاجة، دوس <b>"إرجاع"</b> جنب الفاتورة في "آخر الفواتير".. الفلوس بتتشال والبضاعة بترجع المخزن.<br>
+      • الخصومات اللي عاملها على المنتجات بتتطبق هنا كمان لوحدها.</p>
+    <button class="btn btn-main btn-block" style="margin-top:14px" data-close>فهمت 👍</button>
+  </div>
+</div>
+
+<div class="credit">Made by <a href="tel:01019127436">Hisham Ashraf · 01019127436</a></div>
+
+<script src="edition.js"></script>
+<script src="seed.js"></script>
+<script src="common.js"></script>
+<script src="pos.js"></script>
+</body>
+</html>

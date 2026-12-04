@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المحل</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script src="ui.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container row">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></div><div><h1 id="hdrName">لوحة التحكم</h1><small>لوحة تحكم صاحب المحل</small></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      <button class="sound-btn only-orders" id="soundBtn">🔕 شغّل الصوت</button>
+      <a class="sound-btn only-full" href="pos.html" target="_blank" style="text-decoration:none">🧾 الكاشير</a>
+      <a class="sound-btn" href="index.html" target="_blank" style="text-decoration:none">🛒 المتجر</a>
+      <a class="sound-btn only-orders" href="driver.html" target="_blank" style="text-decoration:none">🛵 الطيار</a>
+      <button class="sound-btn" id="logoutBtn">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" id="tabs"></nav>
+  <section id="view"></section>
+</main>
+
+<button class="help-fab" id="helpBtn" style="bottom:20px">طريقة الاستخدام</button>
+
+<!-- إضافة / تعديل منتج -->
+<div class="overlay center hidden" id="prodModal">
+  <div class="sheet" style="max-width:640px">
+    <div class="sheet-head"><h2 id="prodTitle">منتج</h2><button class="close" data-close>✕</button></div>
+    <form id="prodForm">
+      <input type="hidden" name="id"><input type="hidden" name="image">
+      <div class="img-pick">
+        <div class="img-prev" id="imgPrev">📦</div>
+        <div style="display:grid;gap:6px">
+          <label class="btn btn-ghost" style="cursor:pointer">📷 ارفع صورة المنتج<input type="file" accept="image/*" id="imgFile" hidden></label>
+          <button type="button" class="btn btn-sm" id="imgRemove">شيل الصورة</button>
+          <small class="note">صوّر المنتج على خلفية فاتحة عشان يبان أحلى</small>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>اسم المنتج *</label><input name="name" required></div>
+        <div class="field"><label>الاسم بالإنجليزي (اختياري)</label><input name="nameEn" dir="ltr" placeholder="e.g. Honey"></div>
+        <div class="field"><label>السعر الأصلي *</label><input name="price" type="number" min="0" step="0.25" required></div>
+        <div class="field only-full"><label>سعر التكلفة (الشراء)</label><input name="cost" type="number" min="0" step="0.25"></div>
+        <div class="field"><label>الوحدة</label><input name="unit" placeholder="كيلو / علبة / قطعة"></div>
+        <div class="field"><label>القسم</label><select name="cat" id="catSelect"></select></div>
+        <div class="field"><label>بيتباع بـ</label><select name="step"><option value="1">واحدة واحدة</option><option value="0.5">نص (0.5)</option><option value="0.25">ربع (0.25)</option></select></div>
+        <input type="hidden" name="icon">
+        <div class="field only-full"><label>الكمية في المخزن</label><input name="stock" type="number" min="0" step="0.25"></div>
+        <div class="field only-full"><label>الباركود</label><input name="barcode" inputmode="numeric" placeholder="اختياري"></div>
+        <div class="field span2"><label>وصف (اختياري)</label><input name="desc" placeholder="مثلاً: بلدي طازة يومياً"></div>
+        <div class="field"><label>الأحجام (اختياري)</label><textarea name="sizes" rows="3" placeholder="صغير = 30&#10;وسط = 45&#10;كبير = 60"></textarea><small class="note">كل حجم في سطر · لو فيه أحجام، السعر بيتاخد منها<span class="only-clothes hidden"> · لو كل المقاسات بنفس السعر اكتب المقاس بس (S أو M)</span></small></div>
+        <div class="field"><label>الإضافات (اختياري)</label><textarea name="addons" rows="3" placeholder="جبنة زيادة = 10&#10;صوص = 5"></textarea><small class="note">كل إضافة في سطر بسعرها</small></div>
+        <div class="field span2 only-clothes hidden"><label>الألوان</label><textarea name="colorsOpts" dir="ltr" rows="3" placeholder="كحلي = #1f2a44&#10;بيج = #c6b79c"></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px"><input id="colorPick" type="color" value="#26344f" style="width:52px;padding:3px;flex-shrink:0" aria-label="اللون"><input id="colorName" placeholder="اسم اللون"><button type="button" class="btn btn-ghost btn-sm" id="addColor" style="flex-shrink:0">ضيف اللون</button></div>
+          <small class="note">كل لون في سطر · اختار اللون من المربع واكتب اسمه ودوس "ضيف اللون"</small></div>
+        <div class="field only-juice hidden"><label>لون العصير</label><input name="liq" type="color" style="height:44px;padding:4px"><small class="note">لون العصير في البرطمان والكوباية</small></div>
+        <div class="field only-clothes hidden"><label>شكل القطعة</label><select name="cut"><option value="tee">تيشيرت</option><option value="shirt">قميص</option><option value="knit">بلوفر</option><option value="hoodie">هودي</option><option value="overshirt">قميص جاكيت</option><option value="jacket">جاكيت</option><option value="coat">بالطو</option><option value="dress">فستان</option><option value="wide">بنطلون واسع</option><option value="straight">بنطلون جينز</option><option value="skirt">جيبة</option></select><small class="note">لو رفعت صورة بخلفية بيضا، هي اللي هتتعلق على الشماعة (واختار هنا أقرب شكل ليها)</small></div>
+        <div class="field only-clothes hidden"><label>النقشة</label><select name="pat"><option value="">سادة</option><option value="stripe">مقلّم</option></select></div>
+        <div class="field span2"><label>ملاحظات الزبون يقدر يختارها (اختياري)</label><textarea name="notesOpts" rows="2" placeholder="من غير بصل&#10;حار"></textarea><small class="note">كل ملاحظة في سطر · بتظهر للزبون كاختيارات (زي "من غير بصل") · سيبها فاضية لو الصنف ده مالوش ملاحظات</small></div>
+      </div>
+      <div class="disc-box">
+        <b>🏷️ الخصم</b>
+        <div class="form-grid" style="margin-top:8px">
+          <div class="field"><label>نوع الخصم</label><select name="discType"><option value="none">مفيش خصم</option><option value="percent">نسبة %</option><option value="price">سعر جديد</option></select></div>
+          <div class="field"><label id="discLabel">القيمة</label><input name="discValue" type="number" min="0" step="0.25"></div>
+          <div class="field"><label>الخصم لحد يوم (اختياري)</label><input name="discEnds" type="date"></div>
+        </div>
+        <div id="discPreview" class="note"></div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin:10px 0">
+        <label class="chk"><input type="checkbox" name="active"> متاح للبيع</label>
+        <label class="chk"><input type="checkbox" name="featured"> منتج مميز (يظهر الأول)</label>
+      </div>
+      <button class="btn btn-main btn-block" type="submit">💾 حفظ المنتج</button>
+    </form>
+  </div>
+</div>
+
+<!-- تعديل طلب -->
+<div class="overlay center hidden" id="editModal"><div class="sheet" id="editBody"></div></div>
+
+<!-- الشرح -->
+<div class="overlay center hidden" id="helpModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>❓ إزاي تستخدم لوحة التحكم؟</h2><button class="close" data-close>✕</button></div>
+    <div class="only-orders">
+      <p class="help-sec">📋 الطلبات</p>
+      <ol class="help-steps">
+        <li>أول ما تفتح الصفحة دوس <b>"شغّل الصوت"</b> عشان يرن لما يجي طلب جديد</li>
+        <li>الطلب الجديد بيظهر <b>باللون الأحمر</b>. دوس <b>"تأكيد"</b> أو <b>"إلغاء"</b></li>
+        <li>لو منتج خلص، دوس <b>"تعديل"</b> وغيّر الكمية أو شيله، والحساب بيتظبط لوحده</li>
+        <li>دوس <b>"بدء التجهيز"</b>، واختار <b>الطيار</b>، ولما يمشي دوس <b>"خرج مع الطيار"</b></li>
+        <li>الطيار بيدوس <b>"اتسلم"</b> من موبايله، وساعتها بس الفلوس بتتحسب. ولو رجع بيدوس <b>"مرتجع"</b></li>
+        <li>زرار <b>واتساب</b> بيبعت للزبون رسالة جاهزة حسب حالة طلبه</li>
+      </ol>
+    </div>
+    <p class="help-sec">🏷️ المنتجات والخصومات</p>
+    <p class="note">• دوس <b>"منتج جديد"</b> وارفع صورته من الموبايل واكتب سعره.<br>
+      • للخصم: اختار <b>"نسبة %"</b> واكتب مثلاً 20، أو <b>"سعر جديد"</b> واكتب السعر بعد الخصم.. والنسبة بتظهر للزباين لوحدها.<br>
+      • تقدر تحدد <b>آخر يوم للعرض</b> والعرض هيتشال لوحده بعده.<br>
+      • في تاب <b>العروض والكوبونات</b> تقدر تعمل خصم على <b>قسم كامل</b> مرة واحدة، أو تعمل <b>كود خصم</b> للزباين.</p>
+    <p class="help-sec">⚙️ الإعدادات</p>
+    <p class="note">• من الإعدادات تقدر <b>تقفل استقبال الطلبات</b> لما المحل يقفل، وتغيّر مناطق التوصيل وأسعارها.<br>
+      • اعمل <b>نسخة احتياطية</b> من بياناتك كل فترة.</p>
+    <div class="only-orders"><p class="help-sec">🛵 الطيارين والحسابات</p>
+    <p class="note">• كل طيار ليه <b>باسورد</b> يدخل بيه صفحة الطيار من موبايله.<br>
+      • في <b>الحسابات</b> فلوس الأونلاين لوحدها وفلوس المحل لوحدها، والمبلغ اللي مع كل طيار. لما يسلّمك دوس <b>"استلمت"</b>.<br>
+      • تقدر تنزّل الحسابات <b>Excel</b>.</p></div>
+    <div class="only-full"><p class="help-sec">🧾 الكاشير والمخزن والمكسب</p>
+    <p class="note">• اكتب <b>سعر التكلفة</b> لكل منتج عشان النظام يحسبلك <b>المكسب</b>.<br>
+      • سجّل <b>المصاريف</b> (إيجار، كهربا، مرتبات) في الحسابات عشان يطلعلك <b>صافي المكسب</b>.<br>
+      • المخزن بيتخصم لوحده مع كل بيعة، والمنتج اللي قرب يخلص بيظهر <b>بالأحمر</b>.</p></div>
+    <button class="btn btn-main btn-block" style="margin-top:14px" data-close>فهمت 👍</button>
+  </div>
+</div>
+
+<div class="credit">Made by <a href="tel:01019127436">Hisham Ashraf · 01019127436</a></div>
+
+<script src="edition.js"></script>
+<script src="seed.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

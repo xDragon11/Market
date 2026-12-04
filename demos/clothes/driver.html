@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة الطيار</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script src="ui.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container row">
+    <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><div><h1>صفحة الطيار</h1><small id="shopName"></small></div></div>
+    <div style="display:flex;gap:6px"><select id="me" class="inline-input" style="width:auto"></select><button class="sound-btn hidden" id="logoutBtn">خروج</button></div>
+  </div>
+</header>
+
+<main class="container" style="padding-top:14px">
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+</main>
+
+<button class="help-fab" id="helpBtn" style="bottom:20px">طريقة الاستخدام</button>
+
+<div class="overlay center hidden" id="helpModal">
+  <div class="sheet">
+    <div class="sheet-head"><h2>❓ إزاي تستخدم صفحة الطيار؟</h2><button class="close" data-close>✕</button></div>
+    <ol class="help-steps">
+      <li>اختار <b>اسمك</b> من القايمة اللي فوق واكتب <b>الباسورد</b> بتاعك</li>
+      <li>الطلبات اللي المحل اداهالك هتظهر هنا لوحدها، وهيرن لما يجيلك طلب جديد</li>
+      <li>لما تاخد الطلب من المحل وتمشي، دوس <b>"استلمت ومشيت"</b></li>
+      <li>دوس على <b>العنوان</b> يفتحلك الخريطة، ودوس على <b>الرقم</b> عشان تتصل بالزبون</li>
+      <li>لما تسلّم الطلب وتاخد الفلوس دوس <b>"اتسلم"</b></li>
+      <li>لو الزبون ما استلمش أو ما ردش دوس <b>"مرتجع"</b> واكتب السبب، وارجع الحاجة للمحل</li>
+    </ol>
+    <p class="help-sec">💰 الفلوس</p>
+    <p class="note">• فوق هتلاقي <b>"الفلوس اللي معاك"</b> = الكاش اللي حصّلته ولسه ما سلّمتوش للمحل.<br>
+      • الطلب المكتوب عليه <b>"مدفوع تحويل"</b> الزبون دافعه خلاص، ما تاخدش منه فلوس.<br>
+      • آخر الوردية سلّم الفلوس لصاحب المحل وهو هيسجّل إنه استلمها.</p>
+    <button class="btn btn-main btn-block" style="margin-top:14px" data-close>فهمت 👍</button>
+  </div>
+</div>
+
+<div class="credit">Made by <a href="tel:01019127436">Hisham Ashraf · 01019127436</a></div>
+
+<script src="edition.js"></script>
+<script src="seed.js"></script>
+<script src="common.js"></script>
+<script src="driver.js"></script>
+</body>
+</html>

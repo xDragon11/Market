@@ -1,0 +1,3 @@
+/* ألوان لوحة التحكم وصفحة الطيار للمطعم */
+:root:not([data-theme="dark"]){--main:#1d5a48;--main-dark:#123d30;--main-soft:#e3efea;--accent:#a8432f;--accent-soft:#f7e4df}
+[data-theme="dark"]{--main:#5fae94;--main-dark:#93cdb9;--main-soft:#16342a}

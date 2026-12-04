@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1f5a3c">
+<title>فريش بار</title>
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="demo.css">
+<script src="ui.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#8b9599"/><stop offset=".25" stop-color="#f3f6f7"/><stop offset=".55" stop-color="#b3bcc0"/><stop offset=".8" stop-color="#e6ebed"/><stop offset="1" stop-color="#7f898d"/></linearGradient>
+  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset=".14" stop-color="#fff" stop-opacity=".1"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#16332a" stop-opacity=".2"/></linearGradient>
+  <linearGradient id="deep" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#3a1600" stop-opacity=".2"/></linearGradient>
+  <clipPath id="body"><path d="M36 22h68q3 14 14 19 8 5 8 16v81q0 12-12 12H26q-12 0-12-12V57q0-11 8-16 11-5 14-19z"/></clipPath>
+</defs></svg>
+
+<header class="topbar">
+  <div class="row wrap">
+    <div class="sign"><b id="shopName">فريش بار</b><small id="shopSlogan"></small></div>
+    <div class="head-actions">
+      <button class="icon" data-open-orders title="طلباتي"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></button>
+      <button class="icon" data-open-help title="مساعدة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="closed hidden" data-closed-msg></div>
+
+<!-- عصير النهاردة على الرخامة -->
+<section class="hero">
+  <button class="arr" data-hero="-1" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button class="rig" id="hero"></button>
+  <button class="arr" data-hero="1" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+  <div class="fruits f1" aria-hidden="true"><img src="img/mango.webp" alt=""><img src="img/orange.webp" alt=""></div>
+  <div class="fruits f2" aria-hidden="true"><img src="img/strawberry.webp" alt=""><img src="img/lemon.webp" alt=""></div>
+  <div class="counter"><span class="tick"><span id="hName"></span><b id="hPrice"></b></span></div>
+</section>
+
+<nav class="tabs" id="tabs"></nav>
+<main class="wrap" id="menu"></main>
+
+<footer class="foot"><div class="wrap"><div><b id="footName"></b><span id="hours"></span></div><ul id="branches"></ul></div></footer>
+
+<!-- حامل الكوبايات (السلة) -->
+<button class="carrier" data-open-cart data-cart-target title="السلة">
+  <svg viewBox="0 0 100 92" aria-hidden="true"><path d="M44 8q6-7 12 0v28H44z" fill="#b98551"/><path d="M18 20h26l-4 34H22z" fill="#ffa51f"/><path d="M56 20h26l-4 34H60z" fill="#f0455f"/><path d="M15 15h32v7H15zM53 15h32v7H53z" fill="#fff"/><path d="M8 40h84l-6 44q-.6 5-6 5H20q-5.400 0-6-5z" fill="#cf9d68"/><path d="M8 40h84l-1 8H9z" fill="#e0b584"/></svg>
+  <b data-cart-count>0</b><small data-cart-total></small>
+</button>
+
+<div class="credit">Made by <a href="tel:01019127436">Hisham Ashraf · 01019127436</a></div>
+
+<script src="edition.js"></script>
+<script src="seed.js"></script>
+<script src="common.js"></script>
+<script src="kit.js"></script>
+<script src="order.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
